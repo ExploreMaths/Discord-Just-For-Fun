@@ -6,15 +6,6 @@
 
 A Discord bot that turns your text into a row of custom emoji-styled expressions with your choice of font, foreground, and background colors. It sends messages through webhooks under your own name and avatar.
 
-## ✨ Features
-
-- **📝 `/font`** — Type any text (up to admin-defined limit) and pick a font. The bot renders each character as an application emoji and sends them in a continuous row.
-- **🎨 Color Support** — Customize text color (`fg`) and background color (`bg`) using names (`red`, `white`, `#FF5733`) via autocomplete.
-- **🔤 Font Autocomplete** — Scans your local `Fonts/` folder and suggests available fonts in real time.
-- **🪝 Webhook Impersonation** — Messages are sent via webhooks using your nickname and avatar.
-- **⚙️ Admin Controls** — `/set_limit`, `/clear`, and `/emoji` commands for server admins.
-- **📊 Logging** — Colorful console output with `logging` for easy monitoring.
-
 ## 🚀 Deploy on Wispbyte
 
 1. Create a **Python** server on [Wispbyte](https://wispbyte.com).
@@ -43,8 +34,6 @@ A Discord bot that turns your text into a row of custom emoji-styled expressions
 - The bot requires the **Manage Webhooks** permission in your server to send messages under your name.
 - Application emojis are limited to **2000** per app. If you run out of slots, use `/clear`.
 - Place only vector font files (`.ttf`, `.ttc`, `.otf`, `.woff`, `.woff2`) in the `Fonts/` folder. Bitmap fonts (`.fon`) are ignored.
-
----
 
 ## 📜 License
 
