@@ -14,7 +14,7 @@ if os.name == "nt":
 
 
 class _ColorFormatter(logging.Formatter):
-    """带颜色的日志格式器（ANSI 码不占用对齐宽度）"""
+    """带颜色的日志格式器"""
     LEVEL_COLORS = {
         "DEBUG": "\033[36m",      # cyan
         "INFO": "\033[32m",       # green
@@ -23,16 +23,12 @@ class _ColorFormatter(logging.Formatter):
         "CRITICAL": "\033[1;31m", # bold red
     }
     RESET = "\033[0m"
-    PREFIX_WIDTH = 22
 
     def format(self, record):
         color = self.LEVEL_COLORS.get(record.levelname, "")
         time_str = self.formatTime(record, self.datefmt)
         level_str = record.levelname
-        prefix_visible = f"{time_str} [{level_str}]"
-        prefix = f"{time_str} {color}[{level_str}]{self.RESET}"
-        padding = " " * max(0, self.PREFIX_WIDTH - len(prefix_visible))
-        return f"{prefix}{padding} {record.getMessage()}"
+        return f"{time_str} {color}[{level_str}]{self.RESET} {record.getMessage()}"
 
 
 _handler = logging.StreamHandler(sys.stdout)
